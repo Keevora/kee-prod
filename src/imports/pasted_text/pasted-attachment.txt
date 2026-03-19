@@ -1,0 +1,515 @@
+
+
+ About Keevora
+
+Keevora is a secure digital legacy platform designed to protect and transfer what matters most in the modern world — digital assets, crypto access, financial accounts, and personal instructions.
+
+As more of life moves online, millions of people now hold wealth and important information in digital form. Yet when someone passes away or becomes inactive, families often lose access permanently. Keevora solves this problem by creating a structured, secure, and verifiable system for digital inheritance.
+
+With military-grade encryption, inactivity monitoring, and multi-party verification, Keevora ensures that users maintain full control of their digital vault while alive, and that trusted beneficiaries receive access only when the correct conditions are met.
+
+Keevora is built for a global future where digital assets are as important as physical ones.
+
+**Keevora — Keep what matters. Forever.**
+
+---
+
+# Enhanced Product Requirements Document (PRD)
+
+*(Upgraded to startup / production-ready level)*
+
+# Keevora Product Requirements Document (PRD)
+
+Product Name: Keevora
+
+Product Industry: Secure Digital Legacy & Asset Transfer Platform
+
+ Platform : Web App (React) → Future Mobile Apps
+
+Target Market
+
+Global (Initial Focus: Crypto users, Diaspora markets, Emerging economies)
+
+1. Product Vision
+
+ aims to become the global infrastructure layer for digital inheritance
+
+A system where individuals can safely store digital assets, credentials, financial access, and personal instructions — and ensure they are transferred securely and automatically to trusted beneficiaries when predefined conditions are met.
+
+The product must deliver:
+
+Trust
+Security
+Automation
+Legal alignment
+Global scalability
+
+
+ 2. Core Problem
+
+Today:
+
+Digital wealth is growing rapidly
+Crypto wallets are inaccessible after death
+Families cannot recover digital businesses
+Passwords are insecure to share
+Estate processes don't support digital assets
+
+Result:
+
+Billions of dollars in crypto are permanently lost.
+
+Keevora solves this by providing:
+
+Secure vault infrastructure
+Automated inheritance triggers
+Identity-verified beneficiaries
+Encrypted asset release system
+
+
+3. Product Goals (MVP Launch)
+
+Primary Goals:
+
+Launch secure vault infrastructure
+Enable digital inheritance workflows
+Build trust with strong security model
+Support crypto users first
+
+Key KPIs:
+
+User signups
+Vault items stored
+Beneficiary confirmations
+Successful trigger simulations
+Premium upgrades
+
+4. Target Users
+
+ Primary Users
+
+Crypto investors
+Tech founders
+Online entrepreneurs
+Remote workers
+Diaspora Nigerians
+High net worth individuals
+
+Secondary Users
+
+Lawyers
+Estate planners
+Beneficiaries
+Family members
+
+
+ 5. Core Value Proposition
+
+Keevora provides:
+
+Secure digital vault
+Automatic inheritance triggers
+Encrypted asset storage
+Beneficiary verification
+Zero-knowledge architecture
+
+Core Differentiator:
+
+The server never sees sensitive data.
+
+
+6. MVP Feature Set
+
+6.1 Authentication System
+
+Signup via phone number
+OTP verification
+Secure session management
+Device trust system
+
+Future:
+
+Email login
+Passkeys
+Multi-device management
+
+6.2 Digital Vault
+
+Users can securely store:
+
+Crypto wallet recovery phrases
+API keys
+Login credentials
+Legal documents
+Insurance files
+Bank account details
+Video wills
+Instructions to family
+
+Each vault item includes:
+
+Title
+Category
+Description
+Beneficiary assignment
+Release condition
+Encryption metadata
+
+
+
+6.3 Beneficiary System
+
+Users assign trusted contacts who can receive access when triggers activate.
+
+Fields:
+
+Full name
+Phone
+Email
+Relationship
+Verification status
+
+Security:
+
+Identity verification required
+Multi-beneficiary confirmation rule
+
+
+
+ 6.4 Trigger Engine
+
+Keevora supports two trigger types.
+ Inactivity Trigger
+
+If user inactive:
+
+Default: 90 days
+
+System performs:
+
+Push notification
+SMS
+Email
+Security alert
+
+After grace period:
+
+Release verification begins.
+
+
+Death Verification Trigger
+
+Beneficiary submits:
+
+Death certificate
+Supporting documentation
+
+Verification process:
+
+Document validation
+Multi-contact confirmation
+Admin verification
+Delay window
+Final authorization
+
+
+6.5 Secure Asset Release
+
+Upon approval:
+
+Beneficiary receives encrypted access session
+Identity re-verification required
+Time-limited vault viewing
+Download logs recorded
+
+Security priority:
+
+Zero unauthorized access risk.
+
+
+7. Security Architecture
+
+This is the most critical component.
+
+Keevora must be designed as a zero-trust architecture system.
+
+
+ 7.1 Encryption Model
+
+All encryption occurs client-side.
+
+Flow:
+
+User inputs sensitive data
+Data encrypted locally
+Encrypted blob sent to server
+Server stores encrypted data only
+
+Encryption Standard:
+
+AES-256-GCM
+
+Key Derivation:
+
+PBKDF2
+Argon2 (future upgrade)
+
+
+7.2 Key Hierarchy
+
+User Master Key (MEK)
+
+Used to encrypt vault item keys.
+
+Vault Item Keys (VIK)
+
+Each vault item encrypted independently.
+
+Benefits:
+
+Granular security
+Compromise isolation
+
+
+
+ 7.3 Secure Key Storage
+
+MEK stored in:
+
+Device secure enclave
+Encrypted storage
+Biometric-protected layer
+
+Fallback:
+
+User recovery phrase
+
+
+8. System Architecture
+Frontend
+
+React (Next.js recommended)
+TypeScript
+Tailwind UI
+
+State Management:
+
+Zustand or Redux Toolkit
+
+
+ Backend
+
+Node.js (NestJS recommended)
+
+Services:
+
+Auth service
+Vault service
+Trigger service
+Notification service
+Verification service
+
+
+ Infrastructure
+
+Cloud Provider:
+
+AWS
+
+Core Services:
+
+PostgreSQL
+Object storage (S3)
+Redis
+Cloudflare security
+CDN
+Queue system (BullMQ)
+
+ 9. Database Design
+ Users Table
+
+id
+phone
+email
+hashed_password
+status
+created_at
+
+ Vault Items
+
+id
+user_id
+encrypted_blob
+category
+beneficiary_id
+release_condition
+created_at
+
+ Beneficiaries
+
+id
+user_id
+name
+email
+phone
+verification_status
+
+ Release Requests
+
+id
+user_id
+trigger_type
+status
+verification_stage
+
+ Audit Logs
+
+id
+action
+user_id
+timestamp
+metadata
+
+10. UI Design System (Based on Your Brand)
+
+Color Personality:
+
+Primary: Deep Navy (Trust)
+Secondary: Tech Blue
+Accent: Teal
+Neutral: White / Gray
+
+UI Feel:
+
+Clean
+Minimal
+Secure
+Professional
+Calm
+
+Typography:
+
+Headings: Inter Bold
+Body: Inter Regular
+
+Core UI Principles:
+
+Clarity over complexity
+Security cues visible
+Trust-driven design
+Minimal steps for sensitive actions
+
+
+
+ 11. User Flow Map
+
+ Onboarding
+
+Splash
+Intro
+Signup
+OTP
+Set PIN
+Enable Biometrics
+Add Beneficiary
+Add Vault Item
+Dashboard
+
+12. Dashboard Layout
+
+Main sections:
+
+Vault overview
+Security status
+Beneficiaries
+Activity logs
+Add item
+Trigger countdown
+
+
+
+ 13. Monetization
+
+Free Tier:
+
+5 vault items
+2 beneficiaries
+
+Premium:
+
+Unlimited vault
+Advanced triggers
+Video wills
+Priority verification
+
+Enterprise:
+
+Estate firms
+Crypto custodians
+Family offices
+
+---
+
+# 14. Competitive Advantage
+
+Keevora's edge:
+
+Crypto inheritance focus
+Automation engine
+Zero-knowledge encryption
+Beneficiary verification model
+Designed for global use
+
+
+
+ 15. Expansion Roadmap
+
+Phase 2:
+
+AI document verification
+Lawyer integrations
+Blockchain audit proof
+Multi-sig vaults
+
+Phase 3:
+
+Crypto wallet integrations
+Institutional partnerships
+Cross-border inheritance framework
+
+---
+
+# 16. Risk & Compliance
+
+Regulatory Areas:
+
+Data privacy (GDPR)
+Digital inheritance laws
+Crypto compliance
+Identity verification
+
+Security Requirements:
+
+Penetration testing
+Encryption audits
+Access logging
+Breach response plan
+
+---
+
+ 17. Launch Strategy
+
+Phase 1
+
+Private beta
+Crypto communities
+Early adopters
+
+Phase 2
+
+Public launch
+Partnership with fintech
+Diaspora targeting
+
+
+
